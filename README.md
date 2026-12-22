@@ -125,8 +125,6 @@ Result: 15 of 15 found at the right line, 15 of 15 fixed versions report nothing
 6-layer MLP, width 1024, batch 256, AdamW, CPU: 30.9 ms/step plain, 33.8 ms/step under
 silentbug (1.09x). It is meant to run for a few steps, not for a whole training run.
 
-## Limits
-
 ## Tested setups
 
 * PyTorch 2.15 on CPU and PyTorch 2.14 with CUDA 13.0 on an RTX 4060: unit tests and all 15 benchmark
