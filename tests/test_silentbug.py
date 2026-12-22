@@ -367,3 +367,100 @@ def test_compiled_function_reports_exact_inner_line():
     dead = [f for f in rep.bugs if f.kind == "dead-param"]
     assert dead and dead[0].params == ["Linear#2.bias", "Linear#2.weight"], str(rep)
     assert dead[0].where.code.endswith("# CUT"), str(rep)
+
+
+# ----------------------------------------------------------------- lessons from the architecture survey
+
+
+def test_rotary_embedding_table_is_not_reported():
+    m = nn.Linear(4, 4)
+    inv_freq = torch.arange(4).float()
+
+    def step(m):
+        angles = torch.arange(12).reshape(1, 12, 1) * inv_freq  # (1, 12, 1) * (4,): every LLM does this
+        return (m(torch.randn(1, 12, 4)) * angles.cos()).pow(2).mean()
+
+    rep = train(m, step)
+    assert not rep.findings, str(rep)
+
+
+def test_causal_mask_from_integer_ranges_is_not_reported():
+    m = nn.Linear(4, 4)
+
+    def step(m):
+        i = torch.arange(6)
+        mask = i <= i.view(-1, 1)
+        return m(torch.randn(6, 4)).masked_fill(~mask[:, :4], 0).pow(2).mean()
+
+    rep = train(m, step)
+    assert not rep.findings, str(rep)
+
+
+def test_rotary_table_is_not_reported_when_batch_equals_dim():
+    m = nn.Linear(4, 4)
+
+    def step(m):
+        angles = torch.rand(4, 12, 1) * torch.arange(4).float()  # batch 4 and dim 4 match by coincidence
+        return (m(torch.randn(4, 12, 4)) * angles.cos()).pow(2).mean()
+
+    rep = train(m, step)
+    assert not rep.findings, str(rep)
+
+
+def test_dqn_target_broadcast_is_reported():
+    """reward (N,) + gamma * next_q (N, 1): no gradient flows here, but the target is ruined."""
+    m = nn.Linear(4, 1)
+    reward = torch.randn(16)
+
+    def step(m):
+        with torch.no_grad():
+            target = reward + 0.99 * m(torch.randn(16, 4))
+        return (m(torch.randn(16, 4)).expand(16, 16) - target).pow(2).mean()
+
+    assert "broadcast" in kinds(train(m, step))
+
+
+def test_same_unused_block_in_every_layer_is_one_finding():
+    class Block(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.used, self.cross = nn.Linear(4, 4), nn.Linear(4, 4)
+
+        def forward(self, x):
+            return self.used(x)
+
+    m = nn.Sequential(*[nn.Sequential(Block()) for _ in range(3)])
+    rep = train(m, lambda m: m(torch.randn(8, 4)).pow(2).mean())
+    (f,) = rep.bugs
+    assert len(f.params) == 6 and "*" in f.title, str(rep)
+
+
+def test_broken_accuracy_metric_is_still_reported():
+    m = nn.Linear(4, 1)
+    x, y = torch.randn(16, 4), torch.randint(0, 2, (16,))
+
+    def step(m):
+        out = m(x)
+        ((out.detach() > 0).long() == y).float().mean()  # (16, 1) == (16,)
+        return F.binary_cross_entropy_with_logits(out, y.float()[:, None])
+
+    assert "broadcast" in kinds(train(m, step))
+
+
+def test_skipped_wrapper_is_not_blamed_when_its_children_run():
+    class Wrapper(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.used, self.unused = nn.Linear(4, 4), nn.Linear(4, 4)
+
+    class Net(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.model = Wrapper()
+
+        def forward(self, x):
+            return self.model.used(x)
+
+    rep = train(Net(), lambda m: m(torch.randn(8, 4)).pow(2).mean())
+    (f,) = [f for f in rep.bugs if f.kind == "dead-param"]
+    assert "`model.unused`" in f.title, f.title

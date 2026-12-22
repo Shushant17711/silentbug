@@ -22,6 +22,17 @@ silentbug: checked 3 backward pass(es), 3 optimizer step(s) on Net
     fix: remove `.detach()` if these parameters should learn
 ```
 
+**How well does it work?** Checked on code it had never seen, against ground truth from plain PyTorch:
+
+| Test | Result |
+|---|---|
+| Bugs planted in 51 real transformers and timm models | **418 of 418** found, and all 251 that have a line were traced to it |
+| 317 real architectures, unmodified | **0** false alarms, 0 missed dead parameters |
+| 15 bugs from public GitHub issues | **15 of 15** found at the right line; all 15 fixed versions stay quiet |
+
+The planted bugs are the kinds listed [below](#what-it-finds), so this isn't a claim about every bug. Method, raw
+data and the caveats are in [`benchmarks/survey/`](benchmarks/survey).
+
 ## Install
 
 ```bash
@@ -88,6 +99,21 @@ depends on. When a tensor built from parameters comes out of an op without a gra
 recorded as a cut. Gradient hooks on every parameter record which ones received a gradient, and
 global module and optimizer hooks find the models and optimizers. After the run, each parameter
 that never got a gradient is matched to the cut or missing call that explains it.
+
+## Tested on real architectures
+
+[`benchmarks/survey/`](benchmarks/survey) takes every causal language model, text classifier, masked and
+sequence-to-sequence model in transformers, plus the smallest model of every timm family that has one under 8M parameters. It shrinks
+them, trains each for two steps, and compares silentbug's report with a separate run without it.
+317 of the 474 could be run this way.
+
+- **The survey made silentbug better.** Version 0.1.0 raised a false alarm on 117 of the 317, almost
+  always at rotary position embeddings. Now it raises none, including on 64 models kept back until
+  the rule was final.
+- **26 of the models have parameters that never train**, each confirmed without silentbug. Most are
+  decoders used on their own, such as BART and Whisper, whose cross-attention never runs. One GPU doesn't
+  mind; DDP raises an error.
+- **Then each bug was planted on purpose**, one at a time, in a randomly chosen layer of 51 models.
 
 ## Tested on real bugs
 

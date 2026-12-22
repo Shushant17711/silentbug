@@ -4,4 +4,4 @@ from .report import BUG, CHECK, Finding, Report
 from .session import Session, check
 
 __all__ = ["check", "Session", "Report", "Finding", "BUG", "CHECK"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

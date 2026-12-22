@@ -20,6 +20,7 @@ the missing call) that explains it.
 
 from __future__ import annotations
 
+import re
 import weakref
 from dataclasses import dataclass
 
@@ -139,6 +140,21 @@ def crossed_broadcast(sa: tuple[int, ...], sb: tuple[int, ...]):
     out = tuple(max(x, y) for x, y in zip(a, b))
     same = bool(set(a_exp) & set(b_exp))
     return out, same
+
+
+def looks_like_missed_squeeze(base: str, a: torch.Tensor, b: torch.Tensor) -> bool:
+    """For ops no gradient flows through: is this (N,1) meeting (N,), or a table being built?
+
+    Models build tables by crossing axes all the time: rotary embeddings multiply (batch, time, 1)
+    by (dim,), and attention masks compare one integer range with another. Real mistakes here are
+    targets and metrics, such as ``reward + gamma * next_q`` or ``pred == y``, and they always
+    involve the same shape with and without a size-1 axis.
+    """
+    lo, hi = sorted((_shape(a), _shape(b)), key=len)
+    if not any(n == 1 and hi[:i] + hi[i + 1:] == lo for i, n in enumerate(hi)):
+        return False
+    integers = not (a.is_floating_point() or b.is_floating_point())
+    return base in ("eq", "ne") or not integers
 
 
 # ---------------------------------------------------------------- records
@@ -478,6 +494,8 @@ class Session:
                     continue
                 outs, same = r
                 w, c = where(3)
+                if not (a.requires_grad or b.requires_grad) and not looks_like_missed_squeeze(base, a, b):
+                    continue
                 self._add(explain.broadcast(base, SYMBOL.get(base), sa, sb, outs, same, w, c))
 
     def _check_loss_shape(self, base: str, args, kwargs) -> None:
@@ -696,14 +714,16 @@ class Session:
                     mod_name = nm.rsplit(".", 1)[0] if "." in nm else ""
                     sub = self._submodule(owner.get(pid), nm, names)
                     called = sub is not None and id(sub) in self._called
-                    # name the outermost module that never ran (the skipped wrapper, not its pieces)
+                    # name the outermost module that never ran, along with everything inside it. A wrapper
+                    # that is skipped while its children are called directly is not the cause.
                     parts, bypass = nm.split(".")[:-1], None
                     for k in range(1, len(parts) + 1):
                         sm = self._submodule(owner.get(pid), ".".join(parts[:k]) + ".x", names)
-                        if sm is not None and id(sm) not in self._called:
+                        if sm is not None and not any(id(d) in self._called for d in sm.modules()):
                             mod_name, called = ".".join(parts[:k]), False
                             bypass = self._bypass_use(sm)
                             break
+                    mod_name = re.sub(r"(^|(?<=\.))\d+(?=\.)", "*", mod_name)  # one finding for the same block in every layer
                     key = ("unused", mod_name, called)
                     group_info[key] = ("unused", mod_name, called, bypass)
                 else:
