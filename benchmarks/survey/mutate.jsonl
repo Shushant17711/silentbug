@@ -1,0 +1,459 @@
+{"model": "hf-lm:apertus", "bug": "detach", "layer": "model.layers.0.self_attn.q_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:apertus", "bug": "no_grad", "layer": "model.norm", "lost": 26, "lost_named": 26, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:apertus", "bug": "round", "layer": "model.layers.0.attention_layernorm", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:apertus", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:apertus", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:apertus", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:apertus", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:apertus", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:apertus", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-lm:bart", "bug": "detach", "layer": "lm_head", "status": "not applicable", "reason": "RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn"}
+{"model": "hf-lm:bart", "bug": "no_grad", "layer": "model.decoder.layers.1.self_attn.k_proj", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:bart", "bug": "round", "layer": "model.decoder.layers.0.self_attn.v_proj", "lost": 7, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "zero-grad"]}
+{"model": "hf-lm:bart", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast", "dead-param"]}
+{"model": "hf-lm:bart", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "double-activation"]}
+{"model": "hf-lm:bart", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:bart", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "grad-not-cleared"]}
+{"model": "hf-lm:bart", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "not-in-optimizer"]}
+{"model": "hf-lm:bart", "bug": "stale_optimizer", "layer": null, "tied": true, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "not-in-optimizer"]}
+{"model": "hf-lm:bigbird_pegasus", "bug": "detach", "layer": "model.decoder.layers.0.self_attn.k_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:bigbird_pegasus", "bug": "no_grad", "layer": "model.decoder.layers.0.final_layer_norm", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:bigbird_pegasus", "bug": "round", "layer": "model.decoder.layers.1.self_attn.q_proj", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "zero-grad"]}
+{"model": "hf-lm:bigbird_pegasus", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast", "dead-param"]}
+{"model": "hf-lm:bigbird_pegasus", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "double-activation"]}
+{"model": "hf-lm:bigbird_pegasus", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:bigbird_pegasus", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "grad-not-cleared"]}
+{"model": "hf-lm:bigbird_pegasus", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "not-in-optimizer"]}
+{"model": "hf-lm:bigbird_pegasus", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "stale-optimizer"]}
+{"model": "hf-lm:bloom", "bug": "detach", "layer": "transformer.h.1.mlp.dense_4h_to_h", "lost": 6, "lost_named": 6, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:bloom", "bug": "no_grad", "layer": "transformer.h.1.mlp.dense_4h_to_h", "lost": 6, "lost_named": 6, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:bloom", "bug": "round", "layer": "transformer.h.1.self_attention.query_key_value", "lost": 5, "lost_named": 5, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:bloom", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:bloom", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:bloom", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:bloom", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:bloom", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:bloom", "bug": "stale_optimizer", "layer": null, "tied": true, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:cpmant", "bug": "detach", "layer": "cpmant.encoder.layers.0.self_att.self_attention.project_v", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:cpmant", "bug": "no_grad", "layer": "cpmant.encoder.layers.0.self_att.self_attention.project_v", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:cpmant", "bug": "round", "layer": "cpmant.encoder.layers.0.self_att.self_attention.project_v", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:cpmant", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:cpmant", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:cpmant", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:cpmant", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:cpmant", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:cpmant", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-lm:diffllama", "bug": "detach", "layer": "model.layers.1.mlp.down_proj", "lost": 4, "lost_named": 4, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:diffllama", "bug": "no_grad", "layer": "model.layers.1.self_attn.q_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:diffllama", "bug": "round", "layer": "model.layers.0.self_attn.k_proj", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:diffllama", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:diffllama", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:diffllama", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:diffllama", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:diffllama", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:diffllama", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-lm:ernie4_5", "bug": "detach", "layer": "model.layers.1.self_attn.v_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:ernie4_5", "bug": "no_grad", "layer": "model.layers.0.self_attn.q_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:ernie4_5", "bug": "round", "layer": "model.layers.0.input_layernorm", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:ernie4_5", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:ernie4_5", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:ernie4_5", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:ernie4_5", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:ernie4_5", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:ernie4_5", "bug": "stale_optimizer", "layer": null, "tied": true, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:flex_olmo", "bug": "detach", "layer": "model.layers.1.self_attn.k_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:flex_olmo", "bug": "no_grad", "layer": "model.layers.0.self_attn.q_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:flex_olmo", "bug": "round", "layer": "model.layers.1.mlp.experts", "lost": 4, "lost_named": 4, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:flex_olmo", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:flex_olmo", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:flex_olmo", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:flex_olmo", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:flex_olmo", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:flex_olmo", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-lm:glm", "bug": "detach", "layer": "model.layers.0.self_attn.k_proj", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:glm", "bug": "no_grad", "layer": "model.layers.1.self_attn.v_proj", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:glm", "bug": "round", "layer": "lm_head", "lost": 25, "lost_named": 25, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:glm", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:glm", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:glm", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:glm", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:glm", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:glm", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-lm:gpt_neo", "bug": "detach", "layer": "transformer.h.0.mlp.c_fc", "lost": 4, "lost_named": 4, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:gpt_neo", "bug": "no_grad", "layer": "transformer.h.1.attn.attention.k_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:gpt_neo", "bug": "round", "layer": "transformer.h.1.attn.attention.q_proj", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:gpt_neo", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:gpt_neo", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:gpt_neo", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:gpt_neo", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:gpt_neo", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:gpt_neo", "bug": "stale_optimizer", "layer": null, "tied": true, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:granite_swa", "bug": "detach", "layer": "model.layers.0.post_attention_layernorm", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:granite_swa", "bug": "no_grad", "layer": "model.norm", "lost": 21, "lost_named": 21, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:granite_swa", "bug": "round", "layer": "model.layers.1.self_attn.k_proj", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:granite_swa", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:granite_swa", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:granite_swa", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:granite_swa", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:granite_swa", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:granite_swa", "bug": "stale_optimizer", "layer": null, "tied": true, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:hrm_text", "bug": "detach", "layer": "model.H_module.layers.2.self_attn.v_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:hrm_text", "bug": "no_grad", "layer": "model.L_module.layers.7.mlp.up_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:hrm_text", "bug": "round", "layer": "model.L_module.layers.15.mlp.up_proj", "lost": 3, "lost_named": 3, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:hrm_text", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:hrm_text", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:hrm_text", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:hrm_text", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:hrm_text", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:hrm_text", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-lm:jetmoe", "bug": "detach", "layer": "model.layers.0.mlp.router.layer", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:jetmoe", "bug": "no_grad", "layer": "model.layers.0.self_attention.experts.output_linear", "lost": 3, "lost_named": 3, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:jetmoe", "bug": "round", "layer": "model.layers.1.self_attention.experts.output_linear", "lost": 5, "lost_named": 5, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:jetmoe", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:jetmoe", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:jetmoe", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:jetmoe", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:jetmoe", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:jetmoe", "bug": "stale_optimizer", "layer": null, "tied": true, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:llama4_text", "bug": "detach", "layer": "model.layers.0.feed_forward.shared_expert.gate_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:llama4_text", "bug": "no_grad", "layer": "model.layers.0.feed_forward.shared_expert.down_proj", "lost": 3, "lost_named": 3, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:llama4_text", "bug": "round", "layer": "model.layers.0.feed_forward.shared_expert.gate_proj", "lost": 3, "lost_named": 3, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:llama4_text", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:llama4_text", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:llama4_text", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:llama4_text", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:llama4_text", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:llama4_text", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-lm:minimax", "bug": "detach", "layer": "model.layers.1.self_attn.norm", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:minimax", "bug": "no_grad", "layer": "model.layers.0.self_attn.k_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:minimax", "bug": "round", "layer": "model.layers.1.self_attn.output_gate", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:minimax", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:minimax", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:minimax", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:minimax", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:minimax", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:minimax", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-lm:mixtral", "bug": "detach", "layer": "model.layers.0.mlp.experts", "lost": 4, "lost_named": 4, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:mixtral", "bug": "no_grad", "layer": "model.layers.0.mlp.experts", "lost": 4, "lost_named": 4, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:mixtral", "bug": "round", "layer": "model.layers.0.self_attn.v_proj", "lost": 5, "lost_named": 5, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:mixtral", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:mixtral", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:mixtral", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:mixtral", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:mixtral", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:mixtral", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-lm:nanochat", "bug": "detach", "layer": "model.layers.0.self_attn.k_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:nanochat", "bug": "no_grad", "layer": "model.layers.0.self_attn.v_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:nanochat", "bug": "round", "layer": "lm_head", "lost": 14, "lost_named": 14, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:nanochat", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:nanochat", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:nanochat", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:nanochat", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:nanochat", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:nanochat", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-lm:olmo_hybrid", "bug": "detach", "layer": "model.layers.1.linear_attn.v_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:olmo_hybrid", "bug": "no_grad", "layer": "model.layers.1.linear_attn", "lost": 12, "lost_named": 12, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:olmo_hybrid", "bug": "round", "layer": "model.layers.0.input_layernorm", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:olmo_hybrid", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:olmo_hybrid", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:olmo_hybrid", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:olmo_hybrid", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:olmo_hybrid", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:olmo_hybrid", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-lm:persimmon", "bug": "detach", "layer": "model.layers.1.self_attn.k_layernorm", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:persimmon", "bug": "no_grad", "layer": "model.layers.1.self_attn.k_layernorm", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:persimmon", "bug": "round", "layer": "model.layers.0.input_layernorm", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:persimmon", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:persimmon", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:persimmon", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:persimmon", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:persimmon", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:persimmon", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-lm:prophetnet", "bug": "detach", "layer": "prophetnet.decoder.layers.4.feed_forward_layer_norm", "lost": 94, "lost_named": 94, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:prophetnet", "bug": "no_grad", "layer": "prophetnet.decoder.layers.11.self_attn.query_proj", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:prophetnet", "bug": "round", "layer": "prophetnet.decoder.layers.2.feed_forward_layer_norm", "lost": 58, "lost_named": 58, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "zero-grad"]}
+{"model": "hf-lm:prophetnet", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast", "dead-param"]}
+{"model": "hf-lm:prophetnet", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "double-activation"]}
+{"model": "hf-lm:prophetnet", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:prophetnet", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "grad-not-cleared"]}
+{"model": "hf-lm:prophetnet", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "not-in-optimizer"]}
+{"model": "hf-lm:prophetnet", "bug": "stale_optimizer", "layer": null, "tied": true, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "not-in-optimizer"]}
+{"model": "hf-lm:rembert", "bug": "detach", "layer": "rembert.encoder.layer.0.output.dense", "lost": 4, "lost_named": 4, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:rembert", "bug": "no_grad", "layer": "rembert.encoder.layer.0.intermediate.dense", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:rembert", "bug": "round", "layer": "rembert.encoder.layer.1.attention.output.dense", "lost": 8, "lost_named": 8, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:rembert", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:rembert", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:rembert", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:rembert", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:rembert", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:rembert", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-lm:seed_oss", "bug": "detach", "layer": "model.layers.0.mlp.up_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:seed_oss", "bug": "no_grad", "layer": "model.layers.0.post_attention_layernorm", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:seed_oss", "bug": "round", "layer": "model.layers.0.self_attn.v_proj", "lost": 8, "lost_named": 8, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:seed_oss", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:seed_oss", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:seed_oss", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:seed_oss", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:seed_oss", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:seed_oss", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-lm:vaultgemma", "bug": "detach", "layer": "model.layers.0.mlp.up_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:vaultgemma", "bug": "no_grad", "layer": "model.layers.0.self_attn.k_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:vaultgemma", "bug": "round", "layer": "model.layers.1.self_attn.v_proj", "lost": 5, "lost_named": 5, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:vaultgemma", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:vaultgemma", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:vaultgemma", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-lm:vaultgemma", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:vaultgemma", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:vaultgemma", "bug": "stale_optimizer", "layer": null, "tied": true, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:xlm-roberta-xl", "bug": "detach", "layer": "roberta.encoder.layer.0.attention.self.query", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:xlm-roberta-xl", "bug": "no_grad", "layer": "roberta.encoder.layer.0.attention.self.key", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-lm:xlm-roberta-xl", "bug": "round", "layer": "lm_head.decoder", "lost": 42, "lost_named": 42, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-lm:xlm-roberta-xl", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-lm:xlm-roberta-xl", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-lm:xlm-roberta-xl", "bug": "eval_mode", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["eval-mode"]}
+{"model": "hf-lm:xlm-roberta-xl", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-lm:xlm-roberta-xl", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-lm:xlm-roberta-xl", "bug": "stale_optimizer", "layer": null, "tied": true, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "not-in-optimizer"]}
+{"model": "hf-cls:arcee", "bug": "detach", "layer": "model.layers.0.input_layernorm", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:arcee", "bug": "no_grad", "layer": "model.layers.1.mlp.up_proj", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:arcee", "bug": "round", "layer": "model.layers.0.self_attn.o_proj", "lost": 5, "lost_named": 5, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-cls:arcee", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-cls:arcee", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-cls:arcee", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-cls:arcee", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-cls:arcee", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-cls:arcee", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-cls:camembert", "bug": "detach", "layer": "roberta.encoder.layer.1.intermediate.dense", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:camembert", "bug": "no_grad", "layer": "roberta.embeddings.position_embeddings", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:camembert", "bug": "round", "layer": "roberta.encoder.layer.1.output.LayerNorm", "lost": 37, "lost_named": 37, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-cls:camembert", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-cls:camembert", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-cls:camembert", "bug": "eval_mode", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["eval-mode"]}
+{"model": "hf-cls:camembert", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-cls:camembert", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-cls:camembert", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-cls:diffllama", "bug": "detach", "layer": "model.layers.1.self_attn.o_proj", "lost": 9, "lost_named": 9, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:diffllama", "bug": "no_grad", "layer": "model.layers.1.input_layernorm", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:diffllama", "bug": "round", "layer": "model.layers.1.input_layernorm", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-cls:diffllama", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-cls:diffllama", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-cls:diffllama", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-cls:diffllama", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-cls:diffllama", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-cls:diffllama", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-cls:esmc", "bug": "detach", "layer": "esmc.layers.0.self_attn.q_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:esmc", "bug": "no_grad", "layer": "esmc.norm", "lost": 28, "lost_named": 28, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:esmc", "bug": "round", "layer": "esmc.layers.0.self_attn.q_proj", "lost": 4, "lost_named": 4, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-cls:esmc", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-cls:esmc", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-cls:esmc", "bug": "eval_mode", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["eval-mode"]}
+{"model": "hf-cls:esmc", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-cls:esmc", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-cls:esmc", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-cls:fnet", "bug": "detach", "layer": "fnet.encoder.layer.1.intermediate.dense", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:fnet", "bug": "no_grad", "layer": "fnet.encoder.layer.1.output.dense", "lost": 4, "lost_named": 4, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:fnet", "bug": "round", "layer": "fnet.encoder.layer.1.fourier.output.LayerNorm", "lost": 17, "lost_named": 17, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-cls:fnet", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-cls:fnet", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-cls:fnet", "bug": "eval_mode", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["eval-mode"]}
+{"model": "hf-cls:fnet", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-cls:fnet", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-cls:fnet", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-cls:glm", "bug": "detach", "layer": "model.layers.0.input_layernorm", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:glm", "bug": "no_grad", "layer": "model.layers.0.self_attn.k_proj", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:glm", "bug": "round", "layer": "model.layers.0.self_attn.q_proj", "lost": 4, "lost_named": 4, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-cls:glm", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-cls:glm", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-cls:glm", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-cls:glm", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-cls:glm", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-cls:glm", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-cls:gpt_neo", "bug": "detach", "layer": "transformer.ln_f", "lost": 30, "lost_named": 30, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:gpt_neo", "bug": "no_grad", "layer": "transformer.h.0.attn.attention.k_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:gpt_neo", "bug": "round", "layer": "transformer.h.1.mlp.c_proj", "lost": 6, "lost_named": 6, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-cls:gpt_neo", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-cls:gpt_neo", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-cls:gpt_neo", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-cls:gpt_neo", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-cls:gpt_neo", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-cls:gpt_neo", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-cls:ibert", "bug": "detach", "layer": "classifier.out_proj", "status": "not applicable", "reason": "RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn"}
+{"model": "hf-cls:ibert", "bug": "no_grad", "layer": "classifier.out_proj", "status": "not applicable", "reason": "RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn"}
+{"model": "hf-cls:ibert", "bug": "round", "layer": "classifier.dense", "lost": 40, "lost_named": 40, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-cls:ibert", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-cls:ibert", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-cls:ibert", "bug": "eval_mode", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["eval-mode"]}
+{"model": "hf-cls:ibert", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-cls:ibert", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-cls:ibert", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-cls:longformer", "bug": "detach", "layer": "longformer.encoder.layer.1.attention.self.key_global", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:longformer", "bug": "no_grad", "layer": "longformer.encoder.layer.0.intermediate.dense", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:longformer", "bug": "round", "layer": "longformer.encoder.layer.1.attention.output.dense", "lost": 14, "lost_named": 14, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-cls:longformer", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-cls:longformer", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-cls:longformer", "bug": "eval_mode", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["eval-mode"]}
+{"model": "hf-cls:longformer", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-cls:longformer", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-cls:longformer", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-cls:mistral", "bug": "detach", "layer": "model.layers.1.self_attn.q_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:mistral", "bug": "no_grad", "layer": "model.layers.1.self_attn.k_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:mistral", "bug": "round", "layer": "model.layers.0.self_attn.k_proj", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-cls:mistral", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-cls:mistral", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-cls:mistral", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-cls:mistral", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-cls:mistral", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-cls:mistral", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-cls:mpnet", "bug": "detach", "layer": "mpnet.encoder.layer.1.attention.attn.q", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:mpnet", "bug": "no_grad", "layer": "mpnet.encoder.layer.0.attention.attn.k", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:mpnet", "bug": "round", "layer": "mpnet.encoder.layer.1.attention.attn.v", "lost": 7, "lost_named": 7, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-cls:mpnet", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-cls:mpnet", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-cls:mpnet", "bug": "eval_mode", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["eval-mode"]}
+{"model": "hf-cls:mpnet", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-cls:mpnet", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-cls:mpnet", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-cls:olmo", "bug": "detach", "layer": "model.layers.0.self_attn.k_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:olmo", "bug": "no_grad", "layer": "model.layers.0.self_attn.o_proj", "lost": 4, "lost_named": 4, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:olmo", "bug": "round", "layer": "score", "lost": 16, "lost_named": 16, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-cls:olmo", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-cls:olmo", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-cls:olmo", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-cls:olmo", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-cls:olmo", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-cls:olmo", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-cls:persimmon", "bug": "detach", "layer": "model.layers.1.self_attn.k_layernorm", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:persimmon", "bug": "no_grad", "layer": "score", "status": "not applicable", "reason": "RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn"}
+{"model": "hf-cls:persimmon", "bug": "round", "layer": "model.layers.1.self_attn.q_layernorm", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-cls:persimmon", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-cls:persimmon", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-cls:persimmon", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-cls:persimmon", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-cls:persimmon", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-cls:persimmon", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-cls:qwen3", "bug": "detach", "layer": "model.layers.1.self_attn.q_norm", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:qwen3", "bug": "no_grad", "layer": "model.layers.1.self_attn.k_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:qwen3", "bug": "round", "layer": "model.layers.1.mlp.gate_proj", "lost": 4, "lost_named": 4, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-cls:qwen3", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-cls:qwen3", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-cls:qwen3", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-cls:qwen3", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-cls:qwen3", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-cls:qwen3", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-cls:seed_oss", "bug": "detach", "layer": "model.layers.1.mlp.gate_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:seed_oss", "bug": "no_grad", "layer": "model.layers.0.mlp.up_proj", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:seed_oss", "bug": "round", "layer": "model.embed_tokens", "lost": 7, "lost_named": 7, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-cls:seed_oss", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-cls:seed_oss", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-cls:seed_oss", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "hf-cls:seed_oss", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-cls:seed_oss", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-cls:seed_oss", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-cls:tapas", "bug": "detach", "layer": "tapas.encoder.layer.1.attention.output.dense", "lost": 8, "lost_named": 8, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:tapas", "bug": "no_grad", "layer": "tapas.encoder.layer.0.attention.self.query", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:tapas", "bug": "round", "layer": "tapas.pooler.dense", "lost": 46, "lost_named": 46, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "hf-cls:tapas", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "hf-cls:tapas", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "hf-cls:tapas", "bug": "eval_mode", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["eval-mode"]}
+{"model": "hf-cls:tapas", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "hf-cls:tapas", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "hf-cls:tapas", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "hf-cls:xlnet", "bug": "detach", "layer": "transformer.layer.1.ff.layer_1", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:xlnet", "bug": "no_grad", "layer": "transformer.layer.1.rel_attn.layer_norm", "lost": 25, "lost_named": 25, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "hf-cls:xlnet", "bug": "round", "layer": "transformer.word_embedding", "lost": 9, "lost_named": 9, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "zero-grad"]}
+{"model": "hf-cls:xlnet", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast", "dead-param"]}
+{"model": "hf-cls:xlnet", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "double-activation"]}
+{"model": "hf-cls:xlnet", "bug": "eval_mode", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "eval-mode"]}
+{"model": "hf-cls:xlnet", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "grad-not-cleared"]}
+{"model": "hf-cls:xlnet", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "not-in-optimizer"]}
+{"model": "hf-cls:xlnet", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param", "stale-optimizer"]}
+{"model": "timm:convit_tiny", "bug": "detach", "layer": "blocks.1.attn.pos_proj", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:convit_tiny", "bug": "no_grad", "layer": "blocks.0.attn", "lost": 9, "lost_named": 9, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:convit_tiny", "bug": "round", "layer": "blocks.3.attn.proj", "lost": 9, "lost_named": 9, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "timm:convit_tiny", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "timm:convit_tiny", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "timm:convit_tiny", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "timm:convit_tiny", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "timm:convit_tiny", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "timm:convit_tiny", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "timm:deit_tiny_patch16_224", "bug": "detach", "layer": "blocks.10.mlp.fc2", "lost": 6, "lost_named": 6, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:deit_tiny_patch16_224", "bug": "no_grad", "layer": "blocks.9.norm1", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:deit_tiny_patch16_224", "bug": "round", "layer": "blocks.6.norm2", "lost": 2, "lost_named": 2, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "timm:deit_tiny_patch16_224", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "timm:deit_tiny_patch16_224", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "timm:deit_tiny_patch16_224", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "timm:deit_tiny_patch16_224", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "timm:deit_tiny_patch16_224", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "timm:deit_tiny_patch16_224", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "timm:test_efficientnet", "bug": "detach", "layer": "blocks.1.0.bn2", "lost": 12, "lost_named": 12, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:test_efficientnet", "bug": "no_grad", "layer": "blocks.0.0.bn1", "lost": 6, "lost_named": 6, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:test_efficientnet", "bug": "round", "layer": "blocks.3.0.conv_pw", "lost": 19, "lost_named": 19, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "timm:test_efficientnet", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "timm:test_efficientnet", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "timm:test_efficientnet", "bug": "eval_mode", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["eval-mode"]}
+{"model": "timm:test_efficientnet", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "timm:test_efficientnet", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "timm:test_efficientnet", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "timm:vit_tiny_patch16_dinov3_qkvb", "bug": "detach", "layer": "blocks.4.attn.proj", "lost": 7, "lost_named": 7, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:vit_tiny_patch16_dinov3_qkvb", "bug": "no_grad", "layer": "blocks.9.mlp.fc2", "lost": 6, "lost_named": 6, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:vit_tiny_patch16_dinov3_qkvb", "bug": "round", "layer": "blocks.11.attn.proj", "lost": 8, "lost_named": 8, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "timm:vit_tiny_patch16_dinov3_qkvb", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "timm:vit_tiny_patch16_dinov3_qkvb", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "timm:vit_tiny_patch16_dinov3_qkvb", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "timm:vit_tiny_patch16_dinov3_qkvb", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "timm:vit_tiny_patch16_dinov3_qkvb", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "timm:vit_tiny_patch16_dinov3_qkvb", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "timm:hgnetv2_b0", "bug": "detach", "layer": "stages.0.blocks.0.aggregation.1.conv", "lost": 46, "lost_named": 46, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:hgnetv2_b0", "bug": "no_grad", "layer": "stages.2.blocks.0.layers.2.conv1.bn", "lost": 3, "lost_named": 3, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:hgnetv2_b0", "bug": "round", "layer": "stem.stem3.conv", "lost": 16, "lost_named": 16, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "timm:hgnetv2_b0", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "timm:hgnetv2_b0", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "timm:hgnetv2_b0", "bug": "eval_mode", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["eval-mode"]}
+{"model": "timm:hgnetv2_b0", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "timm:hgnetv2_b0", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "timm:hgnetv2_b0", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "timm:test_mambaout", "bug": "detach", "layer": "stages.1.downsample.norm", "lost": 17, "lost_named": 17, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:test_mambaout", "bug": "no_grad", "layer": "stages.2.blocks.2.ls", "lost": 9, "lost_named": 9, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:test_mambaout", "bug": "round", "layer": "stages.2.blocks.2.fc2", "lost": 9, "lost_named": 9, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "timm:test_mambaout", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "timm:test_mambaout", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "timm:test_mambaout", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "timm:test_mambaout", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "timm:test_mambaout", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "timm:test_mambaout", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "timm:test_nfnet", "bug": "detach", "layer": "stages.0.0.conv3", "lost": 16, "lost_named": 16, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:test_nfnet", "bug": "no_grad", "layer": "stages.0.0.conv2", "lost": 6, "lost_named": 6, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:test_nfnet", "bug": "round", "layer": "stages.2.0.conv2", "lost": 6, "lost_named": 6, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "timm:test_nfnet", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "timm:test_nfnet", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "timm:test_nfnet", "bug": "eval_mode", "status": "not applicable", "reason": "LookupError: no layer behaves differently"}
+{"model": "timm:test_nfnet", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "timm:test_nfnet", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "timm:test_nfnet", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "timm:repvit_m1", "bug": "detach", "layer": "stem.conv2.c", "lost": 4, "lost_named": 4, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:repvit_m1", "bug": "no_grad", "layer": "stages.2.blocks.9.token_mixer.conv1.c", "lost": 1, "lost_named": 1, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:repvit_m1", "bug": "round", "layer": "stages.2.blocks.0.token_mixer.conv1.bn", "lost": 3, "lost_named": 3, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "timm:repvit_m1", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "timm:repvit_m1", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "timm:repvit_m1", "bug": "eval_mode", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["eval-mode"]}
+{"model": "timm:repvit_m1", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "timm:repvit_m1", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "timm:repvit_m1", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "timm:swiftformer_xs", "bug": "detach", "layer": "stages.1.blocks.2.local_representation.norm", "lost": 4, "lost_named": 4, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:swiftformer_xs", "bug": "no_grad", "layer": "stages.3.blocks.0.pwconv2", "lost": 8, "lost_named": 8, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:swiftformer_xs", "bug": "round", "layer": "stages.1.blocks.1.dwconv", "lost": 3, "lost_named": 3, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "timm:swiftformer_xs", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "timm:swiftformer_xs", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "timm:swiftformer_xs", "bug": "eval_mode", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["eval-mode"]}
+{"model": "timm:swiftformer_xs", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "timm:swiftformer_xs", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "timm:swiftformer_xs", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}
+{"model": "timm:test_vit_relpos", "bug": "detach", "layer": "blocks.4.mlp.fc1", "lost": 4, "lost_named": 4, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:test_vit_relpos", "bug": "no_grad", "layer": "blocks.5.ls2", "lost": 7, "lost_named": 7, "status": "ok", "found": true, "right_line": true, "reported": ["dead-param"]}
+{"model": "timm:test_vit_relpos", "bug": "round", "layer": "blocks.1.mlp.fc1", "lost": 4, "lost_named": 4, "status": "ok", "found": true, "right_line": true, "reported": ["zero-grad"]}
+{"model": "timm:test_vit_relpos", "bug": "broadcast", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["broadcast"]}
+{"model": "timm:test_vit_relpos", "bug": "double_softmax", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["double-activation"]}
+{"model": "timm:test_vit_relpos", "bug": "eval_mode", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["eval-mode"]}
+{"model": "timm:test_vit_relpos", "bug": "no_zero_grad", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["grad-not-cleared"]}
+{"model": "timm:test_vit_relpos", "bug": "missing_from_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["not-in-optimizer"]}
+{"model": "timm:test_vit_relpos", "bug": "stale_optimizer", "layer": null, "status": "ok", "found": true, "right_line": true, "reported": ["stale-optimizer"]}

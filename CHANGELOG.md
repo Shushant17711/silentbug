@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.2.0 (unreleased)
+
+**Fixed**
+
+- Rotary position embeddings no longer raise a `broadcast` CHECK. In 0.1.0 more than half of the
+  transformers language models and classifiers tested triggered it.
+- Attention masks built by comparing two integer ranges no longer raise a `broadcast` BUG.
+- When a wrapper is skipped but its children run, the message now names the part that really never
+  runs (`model.decoder.layers.*.encoder_attn`) instead of the wrapper (`model`).
+
+**Changed**
+
+- The same unused block in every layer is one finding, written with `*` for the layer number.
+
+**Tested**
+
+- `benchmarks/survey/`: 317 real architectures from transformers and timm, and 418 bugs planted in 51 of them.
+
 ## v0.1.0 (2026-11-12)
 
 First release.
